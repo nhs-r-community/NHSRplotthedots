@@ -1,3 +1,21 @@
+## 0.2.3 Release summary
+This is a maintenance release to resolve the ERRORs currently shown in the CRAN package check results.
+They were caused by a unit test which relied on 'ggplot2' behaviour that has since changed. The test has been corrected.
+There are no user-facing changes.
+
+### Test environments
+* local Windows 11, R 4.5.1
+
+* GitHub actions:
+  * Windows Server 2022 (build 26100), R 4.6.2
+  * Ubuntu 26.04.1 LTS, R 4.6.2
+  * Ubuntu 26.04.1 LTS, R-devel 2026-12-05 r91033
+  * Ubuntu 26.04.1 LTS, R 4.5.3
+  * macOS Tahoe 26.7.2 (arm64), R 4.6.2
+
+### R CMD check results
+There were no ERRORs, WARNINGs, or NOTEs.
+
 ## 0.2.2 Release summary
 Corrected relative link to CODE_OF_CONDUCT.md by converting to an external link following CRAN feedback on v0.2.1.
 

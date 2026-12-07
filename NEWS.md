@@ -1,3 +1,10 @@
+# NHSRplotthedots 0.2.3
+
+This is a maintenance release, with no user-facing changes.
+
+* Fixed a unit test that failed with recent versions of 'ggplot2' (#246, #249).
+* Replaced the 'magrittr' pipe with the base R pipe in internal code and vignettes, removed the 'magrittr' dependency, and resolved lint warnings (#189, #247).
+
 # NHSRplotthedots 0.2.2
 
 This second version of 'Plot the Dots' adds new features and bugfixes to the original version.  They are summarised below:
