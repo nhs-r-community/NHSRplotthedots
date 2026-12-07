@@ -29,13 +29,13 @@ Source:
 
 Smith T, Reading C, Wellesley-Miller S, Turner Z, Jemmett T, Mainey C,
 MacKintosh J, Fabietti M, Barton F (2026). *NHSRplotthedots: Draw XmR
-Charts for NHS 'Making Data Count' Programme*. R package version 0.2.2,
+Charts for NHS 'Making Data Count' Programme*. R package version 0.2.3,
 <https://nhsrplotthedots.nhsrcommunity.com>.
 
     @Manual{,
       title = {NHSRplotthedots: Draw XmR Charts for NHS 'Making Data Count' Programme},
       author = {Tom Smith and Christopher Reading and Simon Wellesley-Miller and Zoë Turner and Tom Jemmett and Chris Mainey and John MacKintosh and Marcos Fabietti and Fran Barton},
       year = {2026},
-      note = {R package version 0.2.2},
+      note = {R package version 0.2.3},
       url = {https://nhsrplotthedots.nhsrcommunity.com},
     }

@@ -57,7 +57,7 @@ overheads to meetings and decision-making.
 
 | Ecosystem | Name | Open-Source Code | License | Docs | Comment |
 |:---|:---|:---|:---|:---|:---|
-| Python | nhspy-plotthedots | [link](https://github.com/nhs-pycom/nhspy-plotthedots) | MIT | [docs](https://nhs-pycom.github.io/nhspy-plotthedots/) | Developed by NHS-R’s friends at NHS-pycom. |
+| Python | nhspy-plotthedots | [link](https://github.com/nhs-pycom/nhspy-plotthedots) | MIT | [docs](https://github.com/nhs-pycom/nhspy-plotthedots#readme) | Developed by NHS-R’s friends at NHS-pycom. |
 | Qlikview | \- | \- | \- | [docs](https://www.youtube.com/watch?v=OVkUOTA-GQw) | No further information, but presented by NHS-R community member John MacKintosh. |
 
 ### Alternatives closely related to SPC:

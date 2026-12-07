@@ -57,7 +57,7 @@ df <- tibble::tibble(data, date)
 
 # screen_outliers = TRUE by default
 spc_data <- ptd_spc(df, value_field = data, date_field = date)
-spc_data %>%
+spc_data |>
   plot() +
   labs(
     caption = paste(
@@ -89,7 +89,7 @@ the mean as 1.94 and the lower process limit as -0.72.
 
 # setting screen_outliers = FALSE produces the same output as Excel
 spc_data <- ptd_spc(df, value_field = data, date_field = date, screen_outliers = FALSE)
-spc_data %>%
+spc_data |>
   plot() +
   labs(
     caption = paste(
@@ -138,13 +138,15 @@ Examples of these 4 are shown below:
 
 ``` r
 
-spc_data <- ae_attendances %>%
-  group_by(period) %>%
-  summarise(across(attendances, sum)) %>%
+spc_data <- ae_attendances |>
+  group_by(period) |>
+  summarise(across(attendances, sum)) |>
   ptd_spc(attendances, period, rebase = as.Date(c("2017-04-01", "2018-04-01")))
-#> Warning in ptd_add_short_group_warnings(.): Some groups have 'n < 12'
-#> observations. These have trial limits, which will be revised with each
-#> additional observation until 'n = fix_after_n_points' has been reached.
+#> Warning in
+#> ptd_add_short_group_warnings(ptd_calculate_point_type(ptd_spc_standard(.data, :
+#> Some groups have 'n < 12' observations. These have trial limits, which will be
+#> revised with each additional observation until 'n = fix_after_n_points' has
+#> been reached.
 
 plot(spc_data, break_lines = "both")
 ```
@@ -265,10 +267,10 @@ be made, but in this case we just need to modify `axis.text.x`.
 
 ``` r
 
-ae_attendances %>%
-  group_by(period) %>%
-  summarise(across(attendances, sum)) %>%
-  ptd_spc(attendances, period) %>%
+ae_attendances |>
+  group_by(period) |>
+  summarise(across(attendances, sum)) |>
+  ptd_spc(attendances, period) |>
   plot(theme_override = theme(axis.text.x = element_text(angle = 90)))
 ```
 

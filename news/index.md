@@ -1,5 +1,18 @@
 # Changelog
 
+## NHSRplotthedots 0.2.3
+
+This is a maintenance release, with no user-facing changes.
+
+- Fixed a unit test that failed with recent versions of ‘ggplot2’
+  ([\#246](https://github.com/nhs-r-community/NHSRplotthedots/issues/246),
+  [\#249](https://github.com/nhs-r-community/NHSRplotthedots/issues/249)).
+- Replaced the ‘magrittr’ pipe with the base R pipe in internal code and
+  vignettes, removed the ‘magrittr’ dependency, and resolved lint
+  warnings
+  ([\#189](https://github.com/nhs-r-community/NHSRplotthedots/issues/189),
+  [\#247](https://github.com/nhs-r-community/NHSRplotthedots/issues/247)).
+
 ## NHSRplotthedots 0.2.2
 
 CRAN release: 2025-09-29

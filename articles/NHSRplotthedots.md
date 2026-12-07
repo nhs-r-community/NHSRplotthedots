@@ -32,8 +32,8 @@ library(scales)
 
 data("ae_attendances")
 
-ae_attendances %>%
-  filter(org_code == "RRK", type == 1) %>%
+ae_attendances |>
+  filter(org_code == "RRK", type == 1) |>
   ggplot(aes(x = period, y = breaches)) +
   geom_point() +
   geom_line() +
@@ -64,7 +64,7 @@ A&E breaches is better).
 
 ``` r
 
-stable_set <- ae_attendances %>%
+stable_set <- ae_attendances |>
   filter(
     org_code == "RRK",
     type == 1,
@@ -102,7 +102,7 @@ the point we wish to rebase using the
 
 ``` r
 
-change_set <- ae_attendances %>%
+change_set <- ae_attendances |>
   filter(org_code == "RRK", type == 1)
 
 ptd_spc(change_set,
@@ -111,9 +111,11 @@ ptd_spc(change_set,
   improvement_direction = "decrease",
   rebase = ptd_rebase(as.Date("2018-07-01"))
 )
-#> Warning in ptd_add_short_group_warnings(.): Some groups have 'n < 12'
-#> observations. These have trial limits, which will be revised with each
-#> additional observation until 'n = fix_after_n_points' has been reached.
+#> Warning in
+#> ptd_add_short_group_warnings(ptd_calculate_point_type(ptd_spc_standard(.data, :
+#> Some groups have 'n < 12' observations. These have trial limits, which will be
+#> revised with each additional observation until 'n = fix_after_n_points' has
+#> been reached.
 ```
 
 ![](NHSRplotthedots_files/figure-html/changepoint-1.png)
@@ -144,7 +146,7 @@ also change the x-axis breaks to 3-months, as 1 month looked too busy.)
 
 ``` r
 
-facet_set <- ae_attendances %>%
+facet_set <- ae_attendances |>
   filter(
     org_code %in% c("RRK", "RJC", "RJ7", "R1K", "R1H", "RQM"),
     type == 1,
@@ -157,7 +159,7 @@ ptd_spc(
   date_field = period,
   facet_field = org_code,
   improvement_direction = "decrease"
-) %>%
+) |>
   plot(fixed_y_axis_multiple = FALSE, x_axis_breaks = "3 months")
 ```
 
@@ -169,7 +171,7 @@ the y-axis title with something better. Again, this is done with the
 
 ``` r
 
-facet_set <- ae_attendances %>%
+facet_set <- ae_attendances |>
   filter(
     org_code %in% c("RRK", "RJC", "RJ7", "R1K", "R1H", "RQM"),
     type == 1,
@@ -182,7 +184,7 @@ ptd_spc(
   date_field = period,
   facet_field = org_code,
   improvement_direction = "decrease"
-) %>%
+) |>
   plot(
     fixed_y_axis_multiple = FALSE,
     x_axis_breaks = "3 months",
@@ -200,7 +202,7 @@ in a `list`.
 
 ``` r
 
-facet_set <- ae_attendances %>%
+facet_set <- ae_attendances |>
   filter(
     org_code %in% c("RRK", "RJC", "RJ7", "R1K", "R1H", "RQM"),
     type == 1,
@@ -213,7 +215,7 @@ a <- ptd_spc(
   date_field = period,
   facet_field = org_code,
   improvement_direction = "decrease"
-) %>%
+) |>
   plot(
     fixed_y_axis_multiple = FALSE,
     x_axis_breaks = "3 months",
@@ -244,7 +246,7 @@ ptd_spc(
   date_field = period,
   facet_field = org_code,
   improvement_direction = "decrease"
-) %>%
+) |>
   ptd_create_plotly(
     fixed_y_axis_multiple = FALSE,
     x_axis_breaks = "3 months",
