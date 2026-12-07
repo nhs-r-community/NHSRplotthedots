@@ -57,8 +57,8 @@
 #'   20, 0, c("#ED6571", rep("#FFCF86", 3), "#4E9BB9"),
 #'   20, .5, c("#ED6571", "#F69489", "#FFCF86", "#91CBD7", "#4E9BB9"),
 #'   20, .5, c("#ED6571", rep("#FFCF86", 3), "#4E9BB9")
-#' ) %>%
-#'   dplyr::rowwise() %>%
+#' ) |>
+#'   dplyr::rowwise() |>
 #'   dplyr::mutate(
 #'     out_filename = stringr::str_c(
 #'       "inst/images/logo_w_",
@@ -69,7 +69,7 @@
 #'       point_stroke,
 #'       "st.png"
 #'     )
-#'   ) %>%
+#'   ) |>
 #'   purrr::pmap(hex_logo)
 #' }
 hex_logo <- function(

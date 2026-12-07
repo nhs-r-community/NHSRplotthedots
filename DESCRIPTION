@@ -30,7 +30,6 @@ Imports:
     dplyr,
     ggplot2,
     grid,
-    magrittr,
     plotly,
     rlang,
     rsvg,
