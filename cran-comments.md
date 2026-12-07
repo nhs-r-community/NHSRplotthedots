@@ -1,3 +1,8 @@
+## 0.2.3 Release summary
+This is a maintenance release to resolve the ERRORs currently shown in the CRAN package check results.
+They were caused by a unit test which relied on 'ggplot2' behaviour that has since changed. The test has been corrected.
+There are no user-facing changes.
+
 ## 0.2.2 Release summary
 Corrected relative link to CODE_OF_CONDUCT.md by converting to an external link following CRAN feedback on v0.2.1.
 
