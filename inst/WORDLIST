@@ -39,6 +39,7 @@ etc
 geoms
 ggplot
 github
+magrittr
 nhs
 nhspy
 plotly
