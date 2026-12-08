@@ -102,3 +102,40 @@ test_that("value_field must be a numeric", {
     fixed = TRUE
   )
 })
+
+test_that("it warns if there are missing values in value_field", {
+  o <- ptd_spc_options("b", "a")
+  d <- data.frame(a = Sys.Date() + 1:4, b = c(1, NA, 3, NaN))
+
+  expect_warning(
+    ptd_validate_spc_options(o, d),
+    "2 missing value(s) found in 'b'.",
+    fixed = TRUE
+  )
+  expect_warning(
+    ptd_validate_spc_options(o, d),
+    "tidyr::drop_na(\"b\")",
+    fixed = TRUE
+  )
+  expect_no_warning(ptd_validate_spc_options(o, d[!is.na(d$b), ]))
+})
+
+test_that("it does not warn about missing values in other columns", {
+  o <- ptd_spc_options("b", "a", trajectory = "t")
+  d <- data.frame(a = Sys.Date() + 1:4, b = 1:4, t = c(1, NA, 3, 4), other = NA)
+
+  expect_no_warning(ptd_validate_spc_options(o, d))
+})
+
+test_that("ptd_spc warns once if there are missing values", {
+  d <- data.frame(
+    x = as.Date("2020-01-01") + 1:20,
+    y = rep(c(1, 2), 10)
+  )
+  d$y[10] <- NA
+
+  w <- capture_warnings(ptd_spc(d, y, x))
+
+  expect_length(w, 1)
+  expect_match(w, "1 missing value(s) found in 'y'.", fixed = TRUE)
+})
