@@ -1,3 +1,8 @@
+# NHSRplotthedots (development version)
+
+## Bugfixes
+* The warning and plot caption about groups of fewer than 12 points no longer appear for groups of exactly 12 points (#224).
+
 # NHSRplotthedots 0.2.3
 
 This is a maintenance release, with no user-facing changes.
