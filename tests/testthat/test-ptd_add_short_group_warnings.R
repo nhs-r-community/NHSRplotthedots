@@ -27,6 +27,25 @@ test_that("it chooses warning_threshold from options if no value provided", {
   expect_called(m, 2)
 })
 
+test_that("the default warning_threshold is 12", {
+  withr::local_options(ptd_spc.warning_threshold = NULL)
+
+  data <- data.frame(
+    f = rep("no facet", times = 12), # no facets
+    rebase_group = 0 # no rebase
+  )
+
+  expect_no_warning(o1 <- ptd_add_short_group_warnings(data))
+  expect_equal(o1$short_group_warning, rep(FALSE, 12))
+
+  expect_warning(
+    o2 <- ptd_add_short_group_warnings(data[1:11, ]),
+    warning_message,
+    fixed = TRUE
+  )
+  expect_equal(o2$short_group_warning, rep(TRUE, 11))
+})
+
 test_that("it groups, then ungroups data", {
   m1 <- mock()
   m2 <- mock(data.frame(short_group_warning = FALSE))
