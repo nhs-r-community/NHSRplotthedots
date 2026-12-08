@@ -233,6 +233,42 @@ test_that("it creates a secondary y axis with integer scales", {
   expect_equal(p2$scales$scales[[3]]$secondary.axis$breaks, sec_breaks)
 })
 
+test_that("it warns and does not label the limits if the plot is faceted", {
+  d <- data.frame(
+    x = rep(as.Date("2020-01-01") + seq(20L), 2),
+    y = c(rep(c(9, 11), 10), rep(c(14, 18), 10)),
+    f = rep(c("a", "b"), each = 20)
+  )
+  s <- ptd_spc(d, "y", "x", facet_field = "f")
+  wm <- "Faceted plots do not support labelling the limits, setting `label_limits` to FALSE."
+
+  expect_warning(p1 <- ptd_create_ggplot(s, label_limits = TRUE), wm, fixed = TRUE)
+  expect_s3_class(p1$scales$get_scales("y")$secondary.axis, "waiver")
+
+  expect_warning(
+    p2 <- ptd_create_ggplot(s, percentage_y_axis = TRUE, label_limits = TRUE),
+    wm,
+    fixed = TRUE
+  )
+  expect_s3_class(p2$scales$get_scales("y")$secondary.axis, "waiver")
+})
+
+test_that("it only warns about labelling the limits if label_limits is used with facets", {
+  d <- data.frame(
+    x = rep(as.Date("2020-01-01") + seq(20L), 2),
+    y = c(rep(c(9, 11), 10), rep(c(14, 18), 10)),
+    f = rep(c("a", "b"), each = 20)
+  )
+
+  # facets, without label_limits
+  s1 <- ptd_spc(d, "y", "x", facet_field = "f")
+  expect_no_warning(ptd_create_ggplot(s1))
+
+  # label_limits, without facets
+  s2 <- ptd_spc(d[d$f == "a", ], "y", "x")
+  expect_no_warning(ptd_create_ggplot(s2, label_limits = TRUE))
+})
+
 test_that("it sets the y-axis if y_axis_breaks is provided", {
   set.seed(123)
   d <- data.frame(x = as.Date("2020-01-01") + seq(20L), y = rnorm(20L))
