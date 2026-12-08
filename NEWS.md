@@ -1,3 +1,8 @@
+# NHSRplotthedots (development version)
+
+## Bugfixes
+* `ptd_create_ggplot()` no longer adds limit labels to faceted plots, because they could show the limits of a different facet. Using `label_limits = TRUE` with facets now gives a warning (#256).
+
 # NHSRplotthedots 0.2.3
 
 This is a maintenance release, with no user-facing changes.
