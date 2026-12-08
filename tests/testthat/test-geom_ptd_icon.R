@@ -223,3 +223,13 @@ test_that("GeomPTDIcon draw panel works as expected", {
     )
   )
 })
+
+test_that("geom_ptd_icon uses the data argument if it is provided", {
+  set.seed(123)
+  d <- data.frame(x = as.Date("2020-01-01") + seq(20L), y = rnorm(20L))
+  s <- ptd_spc(d, "y", "x")
+
+  g <- geom_ptd_icon(s)
+
+  expect_equal(g$data, ptd_get_icons(s))
+})
