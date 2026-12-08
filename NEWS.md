@@ -1,3 +1,8 @@
+# NHSRplotthedots (development version)
+
+## New features
+* `ptd_spc()` now warns if there are missing values in `value_field`, because they can hide special cause signals or cause an error. Remove these rows first, for example with `tidyr::drop_na()` (#156).
+
 # NHSRplotthedots 0.2.3
 
 This is a maintenance release, with no user-facing changes.
