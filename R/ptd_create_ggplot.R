@@ -120,6 +120,12 @@ ptd_create_ggplot <- function(
     break_lines
   )
 
+  # the secondary axis has one set of labels, so can't show different limits for each facet
+  if (label_limits && !is.null(options$facet_field)) {
+    warning("Faceted plots do not support labelling the limits, setting `label_limits` to FALSE.")
+    label_limits <- FALSE
+  }
+
   # fix for the special cause colours
   .data <- .data |>
     dplyr::mutate(point_colour = stringr::str_remove(.data$point_type, "(?<=^special_cause_neutral)_.*$")) # nolint
