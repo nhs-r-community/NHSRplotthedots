@@ -1,5 +1,13 @@
 # Changelog
 
+## NHSRplotthedots (development version)
+
+### Bugfixes
+
+- Process limits and assurance are now calculated correctly when all of
+  the values are the same. Previously the limits were `NaN`
+  ([\#252](https://github.com/nhs-r-community/NHSRplotthedots/issues/252)).
+
 ## NHSRplotthedots 0.2.3
 
 CRAN release: 2026-12-08
