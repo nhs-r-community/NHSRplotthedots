@@ -25,7 +25,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/nhs-r-community/NHSRplotthedots/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/nhs-r-community/NHSRplotthedots/blob/0.2.3/DESCRIPTION)
 
 Smith T, Reading C, Wellesley-Miller S, Turner Z, Jemmett T, Mainey C,
 MacKintosh J, Fabietti M, Barton F (2026). *NHSRplotthedots: Draw XmR

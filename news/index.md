@@ -2,6 +2,8 @@
 
 ## NHSRplotthedots 0.2.3
 
+CRAN release: 2026-12-08
+
 This is a maintenance release, with no user-facing changes.
 
 - Fixed a unit test that failed with recent versions of ‘ggplot2’
