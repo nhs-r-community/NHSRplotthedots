@@ -112,3 +112,27 @@ test_that("it only reports special cause for 2of3 points close to limits when th
     c("common_cause", "common_cause")
   )
 })
+
+test_that("it calculates limits when all of the values are the same", {
+  for (value in c(0, 5, 0.1)) {
+    d <- data.frame(x = as.Date("2020-01-01") + 1:20, y = value)
+    s <- ptd_spc(d, "y", "x")
+
+    expect_equal(s$mean_col, rep(value, 20))
+    expect_equal(s$lpl, rep(value, 20))
+    expect_equal(s$upl, rep(value, 20))
+    expect_equal(s$point_type, rep("common_cause", 20))
+  }
+})
+
+test_that("it returns the correct assurance when all of the values are the same", {
+  d <- data.frame(x = as.Date("2020-01-01") + 1:20, y = 5)
+  assurance <- function(target) {
+    s <- ptd_spc(d, "y", "x", improvement_direction = "decrease", target = target)
+    ptd_calculate_assurance_type(s)$assurance_type
+  }
+
+  expect_equal(assurance(6), "consistent_pass")
+  expect_equal(assurance(5), "inconsistent")
+  expect_equal(assurance(4), "consistent_fail")
+})
