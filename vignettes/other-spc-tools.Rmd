@@ -45,6 +45,12 @@ The tables below make a distinction between tools that do and do not align to th
 | R         | runcharter   | [link](https://github.com/johnmackintosh/runcharter)   | GPLv3   | [docs](https://johnmackintosh.github.io/runcharter/)   | Automates run charts, including automatic re-basing of the median when a run is detected.                                                                                                                                   |
 | R         | cusumcharter | [link](https://github.com/johnmackintosh/cusumcharter) | GPLv3   | [docs](https://johnmackintosh.github.io/cusumcharter/) | Creates CUSUM charts, which will detect small changes, and alert quicker than an SPC chart. They are an excellent alternative to run and SPC charts, particularly where data is scarce, infrequent, or expensive to obtain. |
 
+### Charts for rare events
+
+{NHSRplotthedots} draws XmR charts, which are not well suited to rare events, such as a type of incident that only happens once or twice a year. If most of the values are zero, the process limits can end up equal to the mean, and most points may be flagged as special cause. `ptd_spc()` gives a warning when this happens.
+
+For rare events, consider charting the time between events, such as the number of days since the last incident. This is called a T chart. {NHSRplotthedots} does not draw T charts, but the R package [qicharts2](https://anhoej.github.io/qicharts2/) does.
+
 ------------------------------------------------------------------------
 
 END
