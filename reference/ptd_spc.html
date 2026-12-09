@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">NHSRplotthedots</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.3.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.3.9001</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -76,7 +76,10 @@ series for each category.</p></dd>
 <dt id="arg-value-field">value_field<a class="anchor" aria-label="anchor" href="#arg-value-field"></a></dt>
 <dd><p>Specify the field name which contains the value data, to
 be plotted on y axis. The field name can be specified using non-standard
-evaluation (i.e. without quotation marks).</p></dd>
+evaluation (i.e. without quotation marks).
+Missing values generate a warning, because they can hide special cause
+signals or cause an error. Remove these rows first, for example with
+<code><a href="https://tidyr.tidyverse.org/reference/drop_na.html" class="external-link">tidyr::drop_na()</a></code>.</p></dd>
 
 
 <dt id="arg-date-field">date_field<a class="anchor" aria-label="anchor" href="#arg-date-field"></a></dt>

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">NHSRplotthedots</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.3.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.3.9001</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -41,6 +41,11 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="nhsrplotthedots-development-version">NHSRplotthedots (development version)<a class="anchor" aria-label="anchor" href="#nhsrplotthedots-development-version"></a></h2>
+<div class="section level3">
+<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/ptd_spc.html">ptd_spc()</a></code> now warns if there are missing values in <code>value_field</code>, because they can hide special cause signals or cause an error. Remove these rows first, for example with <code><a href="https://tidyr.tidyverse.org/reference/drop_na.html" class="external-link">tidyr::drop_na()</a></code> (<a href="https://github.com/nhs-r-community/NHSRplotthedots/issues/156" class="external-link">#156</a>).</li>
+</ul></div>
 <div class="section level3">
 <h3 id="bugfixes-development-version">Bugfixes<a class="anchor" aria-label="anchor" href="#bugfixes-development-version"></a></h3>
 <ul><li>Process limits and assurance are now calculated correctly when all of the values are the same. Previously the limits were <code>NaN</code> (<a href="https://github.com/nhs-r-community/NHSRplotthedots/issues/252" class="external-link">#252</a>).</li>

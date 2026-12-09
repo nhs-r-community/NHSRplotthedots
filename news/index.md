@@ -2,6 +2,14 @@
 
 ## NHSRplotthedots (development version)
 
+### New features
+
+- [`ptd_spc()`](../reference/ptd_spc.md) now warns if there are missing
+  values in `value_field`, because they can hide special cause signals
+  or cause an error. Remove these rows first, for example with
+  [`tidyr::drop_na()`](https://tidyr.tidyverse.org/reference/drop_na.html)
+  ([\#156](https://github.com/nhs-r-community/NHSRplotthedots/issues/156)).
+
 ### Bugfixes
 
 - Process limits and assurance are now calculated correctly when all of
