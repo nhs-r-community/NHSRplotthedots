@@ -2,6 +2,7 @@
 
 ## New features
 * `ptd_spc()` now warns if there are missing values in `value_field`, because they can hide special cause signals or cause an error. Remove these rows first, for example with `tidyr::drop_na()` (#156).
+* `ptd_spc()` now warns if rare events mean that the process limits are equal to the mean, because most points may then be flagged as special cause. Consider using a chart of the time between events (a T chart) instead (#254).
 
 ## Bugfixes
 * Process limits and assurance are now calculated correctly when all of the values are the same. Previously the limits were `NaN` (#252).
