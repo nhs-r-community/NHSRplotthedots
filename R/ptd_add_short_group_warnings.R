@@ -19,7 +19,7 @@
 #' @noRd
 ptd_add_short_group_warnings <- function(
   .data,
-  warning_threshold = getOption("ptd_spc.warning_threshold", 13)
+  warning_threshold = getOption("ptd_spc.warning_threshold", 12)
 ) {
   .data <- .data |>
     dplyr::group_by(
