@@ -72,7 +72,7 @@ of the type of chart the package produces.
   We will use the `ae_attendances` dataset from the `NHSRdatasets` package and 
   a bit of `dplyr` code to select some organisations.
 
-```{r example1, message=FALSE, warning=FALSE}
+```{r example1, message=FALSE, warning=FALSE, fig.alt='An SPC chart of 4-hour wait breaches at RQM each month, from April 2016 to March 2018. Two points, December 2016 and January 2017, are above the upper process limit and are coloured orange for concern. May and June 2016 are coloured blue for improvement. The other points are grey for common cause.'}
 library(NHSRplotthedots)
 library(NHSRdatasets)
 library(dplyr)
@@ -91,7 +91,7 @@ sub_set |>
 This plot is ok on its own, but we can specify more control options if we 
 explicitly pass it on to the `plot()` function
 
-```{r example-with-plot}
+```{r example-with-plot, fig.alt='The same SPC chart, with a title and y axis label that describe the data more clearly.'}
 sub_set |>
   ptd_spc(
     value_field = breaches,
@@ -106,7 +106,7 @@ sub_set |>
 
 or, equivalently:
 
-```{r example-ptd_create_ggplot}
+```{r example-ptd_create_ggplot, fig.alt='An SPC chart that is identical to the previous one, made with ptd_create_ggplot().'}
 sub_set |>
   ptd_spc(
     value_field = breaches,
@@ -181,7 +181,7 @@ is helpful for you and your audience.
 
 The way to achieve this is to turn on the `label_limits` option:
 
-```{r limits-example}
+```{r limits-example, fig.alt='The same SPC chart, with values labelled on the right: 2,350 for the upper process limit, 1,545 for the mean and 740 for the lower process limit.'}
 sub_set |>
   ptd_spc(
     value_field = breaches,
