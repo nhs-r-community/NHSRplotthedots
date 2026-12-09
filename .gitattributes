@@ -1,0 +1,5 @@
+# Store text files with LF line endings, whatever the settings on each computer
+* text=auto
+
+# testthat always writes snapshots with LF line endings, including on Windows
+tests/testthat/_snaps/** text eol=lf
