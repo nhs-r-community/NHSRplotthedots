@@ -319,3 +319,12 @@ test_that("ptd_create_plotly formats the legend", {
   expect_equal(legend_labels(p2), c("Common Cause", "Special Cause Neutral"))
   expect_null(p2$x$layout$legend$title)
 })
+
+test_that("ptd_create_plotly does not stretch the icons", {
+  images <- real_plotly()$x$layout$images
+
+  expect_gt(length(images), 0)
+  for (image in images) {
+    expect_equal(image$sizing, "contain")
+  }
+})
