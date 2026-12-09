@@ -9,6 +9,11 @@
   or cause an error. Remove these rows first, for example with
   [`tidyr::drop_na()`](https://tidyr.tidyverse.org/reference/drop_na.html)
   ([\#156](https://github.com/nhs-r-community/NHSRplotthedots/issues/156)).
+- [`ptd_spc()`](../reference/ptd_spc.md) now warns if rare events mean
+  that the process limits are equal to the mean, because most points may
+  then be flagged as special cause. Consider using a chart of the time
+  between events (a T chart) instead
+  ([\#254](https://github.com/nhs-r-community/NHSRplotthedots/issues/254)).
 
 ### Bugfixes
 

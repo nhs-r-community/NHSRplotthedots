@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">NHSRplotthedots</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.3.9004</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.3.9005</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -146,6 +146,11 @@ on the object.</p>
     <p>This function is designed to produce consistent SPC charts
 across Information Department reporting, according to the 'plot the dots'
 logic produced by NHSI. The function can return either a plot or data frame.</p>
+<p>XmR charts are not well suited to rare events, where most of the values are
+zero. There is a warning if this means that the process limits are equal to
+the mean, because most points may then be flagged as special cause. Consider
+using a chart of the time between events (a T chart) instead. See
+<code><a href="../articles/other-spc-tools.html">vignette("other-spc-tools", package = "NHSRplotthedots")</a></code>.</p>
     </div>
 
     <div class="section level2">

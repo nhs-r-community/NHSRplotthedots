@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">NHSRplotthedots</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.3.9004</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.3.9005</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -276,6 +276,18 @@ expensive to obtain.</td>
 </tr>
 </tbody>
 </table>
+</div>
+<div class="section level3">
+<h3 id="charts-for-rare-events">Charts for rare events<a class="anchor" aria-label="anchor" href="#charts-for-rare-events"></a>
+</h3>
+<p>{NHSRplotthedots} draws XmR charts, which are not well suited to rare
+events, such as a type of incident that only happens once or twice a
+year. If most of the values are zero, the process limits can end up
+equal to the mean, and most points may be flagged as special cause.
+<code><a href="../reference/ptd_spc.html">ptd_spc()</a></code> gives a warning when this happens.</p>
+<p>For rare events, consider charting the time between events, such as
+the number of days since the last incident. This is called a T chart.
+{NHSRplotthedots} does not draw T charts, but the R package <a href="https://anhoej.github.io/qicharts2/" class="external-link">qicharts2</a> does.</p>
 <hr>
 <p>END</p>
 </div>

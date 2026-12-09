@@ -103,6 +103,13 @@ This function is designed to produce consistent SPC charts across
 Information Department reporting, according to the 'plot the dots' logic
 produced by NHSI. The function can return either a plot or data frame.
 
+XmR charts are not well suited to rare events, where most of the values
+are zero. There is a warning if this means that the process limits are
+equal to the mean, because most points may then be flagged as special
+cause. Consider using a chart of the time between events (a T chart)
+instead. See
+[`vignette("other-spc-tools", package = "NHSRplotthedots")`](../articles/other-spc-tools.md).
+
 ## Examples
 
 ``` r
