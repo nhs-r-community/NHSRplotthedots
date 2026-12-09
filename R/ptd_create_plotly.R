@@ -123,7 +123,7 @@ ptd_create_plotly <- function(x,
           y = position_y,
           sizex = size_x,
           sizey = size_y,
-          sizing = "stretch",
+          sizing = "contain",
           opacity = 1,
           layer = "above"
         )

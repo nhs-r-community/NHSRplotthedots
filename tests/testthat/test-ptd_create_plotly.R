@@ -103,7 +103,7 @@ test_that("ptd_create_plotly returns a plotly object", {
         y = 0.925,
         sizex = 0.09,
         sizey = 0.15,
-        sizing = "stretch",
+        sizing = "contain",
         opacity = 1,
         layer = "above"
       ),
@@ -115,7 +115,7 @@ test_that("ptd_create_plotly returns a plotly object", {
         y = 0.925,
         sizex = 0.09,
         sizey = 0.15,
-        sizing = "stretch",
+        sizing = "contain",
         opacity = 1,
         layer = "above"
       )
