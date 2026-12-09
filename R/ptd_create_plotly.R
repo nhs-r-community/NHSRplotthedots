@@ -62,7 +62,7 @@ ptd_create_plotly <- function(x,
     y_axis_breaks = y_axis_breaks,
     icons_size = icons_size,
     icons_position = "none",
-    colours = ptd_spc_colours(),
+    colours = colours,
     theme_override = theme_override,
     break_lines = break_lines
   )
