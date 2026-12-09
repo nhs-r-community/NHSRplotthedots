@@ -23,3 +23,5 @@
 
 ^coverage.xml$
 ^pre-commit.sh$
+^CRAN-SUBMISSION$
+^\.gitattributes$
