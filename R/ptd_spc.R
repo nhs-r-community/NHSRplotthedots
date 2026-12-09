@@ -14,6 +14,9 @@
 #' @param value_field Specify the field name which contains the value data, to
 #'  be plotted on y axis. The field name can be specified using non-standard
 #'  evaluation (i.e. without quotation marks).
+#'  Missing values generate a warning, because they can hide special cause
+#'  signals or cause an error. Remove these rows first, for example with
+#'  `tidyr::drop_na()`.
 #' @param date_field Specify the field name which contains the date data, to be
 #'  plotted on x axis. The field name can be specified using non-standard
 #'  evaluation (i.e. without quotation marks).
@@ -127,7 +130,8 @@ ptd_spc.data.frame <- function(.data, # Exclude Linting
   facet_field <- if (!missing(facet_field)) rlang::quo_name(rlang::enquo(facet_field))
   trajectory <- if (!missing(trajectory)) rlang::quo_name(rlang::enquo(trajectory))
 
-  # validate all inputs.  Validation problems will generate an error and stop code execution.
+  # validate all inputs.  Validation problems will generate an error and stop code execution,
+  # except for missing values, which generate a warning.
   options <- ptd_spc_options(
     value_field, date_field, facet_field, rebase, fix_after_n_points,
     improvement_direction, target, trajectory, screen_outliers

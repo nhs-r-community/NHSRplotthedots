@@ -53,6 +53,17 @@ ptd_validate_spc_options <- function(options, .data) {
     )
   )
 
+  n_missing <- sum(is.na(.data[[options[["value_field"]]]]))
+  if (n_missing > 0) {
+    warning(
+      n_missing, " missing value(s) found in '", options[["value_field"]], "'. ",
+      "Missing values can hide special cause signals, or cause an error. ",
+      "Remove these rows before calling ptd_spc(), for example with ",
+      "tidyr::drop_na(\"", options[["value_field"]], "\").",
+      call. = FALSE
+    )
+  }
+
   if (!is.null(options[["rebase"]]) && !is_date(options[["rebase"]])) {
     # if rebase is a date vector, no need to do anything
     assertthat::assert_that(

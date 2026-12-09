@@ -69,10 +69,10 @@ ptd_spc_standard <- function(.data, options = NULL) {
       mr = c(NA, abs(diff(.data$fix_y))),
       amr = mean(.data$mr, na.rm = TRUE),
 
-      # screen for outliers
+      # screen for outliers (using <= so that points are kept if nothing varies)
       mr = dplyr::case_when(
         !options$screen_outliers ~ .data$mr,
-        .data$mr < 3.267 * .data$amr ~ .data$mr,
+        .data$mr <= 3.267 * .data$amr ~ .data$mr,
         TRUE ~ as.numeric(NA)
       ),
       amr = mean(.data$mr, na.rm = TRUE),

@@ -63,7 +63,9 @@ integer scales or a decimal value for percentage scales. This option is
 ignored if faceting is in use.}
 
 \item{label_limits}{Whether to add a secondary y axis that just provides
-labels for the values of the UCL, LCL and mean. The default is \code{FALSE}.}
+labels for the values of the UCL, LCL and mean. The default is \code{FALSE}.
+This option is not supported if faceting is in use: the labels are not
+added, and there is a warning.}
 
 \item{icons_size}{The size of the icons, defined in terms of font size.
 Defaults to 8.}
