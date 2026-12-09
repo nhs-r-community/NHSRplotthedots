@@ -20,6 +20,7 @@ test_that("ptd_create_plotly returns a plotly object", {
   stub(ptd_create_plotly, "read_svg_as_b64", m_read_svg_as_b64)
   stub(ptd_create_plotly, "plotly::ggplotly", m_ggplotly)
   stub(ptd_create_plotly, "ptd_plotly_fix_tooltips", m_ptd_plotly_fix_tooltips)
+  stub(ptd_create_plotly, "ptd_plotly_fix_legend", identity)
   stub(ptd_create_plotly, "plotly::layout", m_layout)
 
   actual <- ptd_create_plotly(
@@ -143,6 +144,7 @@ test_that("ptd_create_plotly returns a plotly object (no annotations or icons)",
   stub(ptd_create_plotly, "read_svg_as_b64", m_read_svg_as_b64)
   stub(ptd_create_plotly, "plotly::ggplotly", m_ggplotly)
   stub(ptd_create_plotly, "ptd_plotly_fix_tooltips", m_ptd_plotly_fix_tooltips)
+  stub(ptd_create_plotly, "ptd_plotly_fix_legend", identity)
   stub(ptd_create_plotly, "plotly::layout", m_layout)
 
   actual <- ptd_create_plotly(
@@ -191,6 +193,7 @@ test_that("ptd_create_plotly gives a warning with facet field and icons position
   stub(ptd_create_plotly, "read_svg_as_b64", m_read_svg_as_b64)
   stub(ptd_create_plotly, "plotly::ggplotly", m_ggplotly)
   stub(ptd_create_plotly, "ptd_plotly_fix_tooltips", m_ptd_plotly_fix_tooltips)
+  stub(ptd_create_plotly, "ptd_plotly_fix_legend", identity)
   stub(ptd_create_plotly, "plotly::layout", m_layout)
 
   expect_warning(

@@ -80,7 +80,8 @@ ptd_create_plotly <- function(x,
 
   plot <- ggplot |>
     plotly::ggplotly() |>
-    ptd_plotly_fix_tooltips()
+    ptd_plotly_fix_tooltips() |>
+    ptd_plotly_fix_legend()
 
   annotations <- if (any(ggplot$data$short_group_warning)) {
     list(
@@ -170,6 +171,18 @@ ptd_plotly_fix_tooltips <- function(plot) {
       stringr::str_remove("^.*?(<br />)") |>
       stringr::str_remove("<br />.*$")
   }
+
+  plot
+}
+
+ptd_plotly_fix_legend <- function(plot) {
+  # ggplotly ignores the labels of the colour scale, and the theme option that hides the legend title
+  for (i in seq_along(plot$x$data)) {
+    if (!is.null(plot$x$data[[i]]$name)) {
+      plot$x$data[[i]]$name <- ptd_title_case(plot$x$data[[i]]$name)
+    }
+  }
+  plot$x$layout$legend$title <- NULL
 
   plot
 }
