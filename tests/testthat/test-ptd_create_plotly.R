@@ -59,8 +59,8 @@ test_that("ptd_create_plotly returns a plotly object", {
   expect_args(m_ptd_get_icons, 1, "data")
 
   expect_called(m_read_svg_as_b64, 2)
-  expect_args(m_read_svg_as_b64, 1, "icon_1")
-  expect_args(m_read_svg_as_b64, 2, "icon_2")
+  expect_args(m_read_svg_as_b64, 1, "icon_1", 1, 2, "right")
+  expect_args(m_read_svg_as_b64, 2, "icon_2", 2, 2, "right")
 
   expect_called(m_ggplotly, 1)
   expect_args(m_ggplotly, 1, mock_plot)
@@ -99,9 +99,10 @@ test_that("ptd_create_plotly returns a plotly object", {
         source = "icon_1.svg",
         xref = "paper",
         yref = "paper",
-        x = 0.82,
+        x = 0.99,
         y = 0.925,
-        sizex = 0.09,
+        xanchor = "right",
+        sizex = 0.18,
         sizey = 0.15,
         sizing = "contain",
         opacity = 1,
@@ -111,9 +112,10 @@ test_that("ptd_create_plotly returns a plotly object", {
         source = "icon_2.svg",
         xref = "paper",
         yref = "paper",
-        x = 0.91,
+        x = 0.99,
         y = 0.925,
-        sizex = 0.09,
+        xanchor = "right",
+        sizex = 0.18,
         sizey = 0.15,
         sizing = "contain",
         opacity = 1,
@@ -214,26 +216,32 @@ test_that("ptd_create_plotly gives a warning with facet field and icons position
 })
 
 
-test_that("read_svg_as_b64 converts files correctly", {
-  m <- mock(
-    "img",
-    "b64"
+test_that("read_svg_as_b64 makes room for the other icons", {
+  file <- system.file("icons", "variation", "common_cause.svg", package = "NHSRplotthedots")
+  expect_svg <- function(b64, expected) {
+    prefix <- "data:image/svg+xml;base64,"
+    expect_true(startsWith(b64, prefix))
+
+    svg <- rawToChar(base64enc::base64decode(substring(b64, nchar(prefix) + 1)))
+    expect_match(svg, expected, fixed = TRUE)
+  }
+
+  # a single icon has no extra space
+  expect_svg(
+    read_svg_as_b64(file, 1, 1, "right"),
+    'width="378" height="378" viewBox="0 0 378 378" preserveAspectRatio="xMaxYMin meet"'
   )
 
-  stub(read_svg_as_b64, "file.size", 100)
-  stub(read_svg_as_b64, "readBin", m)
-  stub(read_svg_as_b64, "base64enc::base64encode", m)
-
-  actual <- read_svg_as_b64("file")
-
-  expect_called(m, 2)
-
-  expect_args(m, 1, "file", "raw", 100)
-  expect_args(m, 2, "img")
-
-  expect_equal(actual, "data:image/svg+xml;base64,b64")
+  # two icons, with a gap of a quarter of an icon
+  expect_svg(
+    read_svg_as_b64(file, 1, 2, "right"),
+    'width="850.5" height="378" viewBox="0 0 850.5 378" preserveAspectRatio="xMaxYMin meet"'
+  )
+  expect_svg(
+    read_svg_as_b64(file, 2, 2, "left"),
+    'width="850.5" height="378" viewBox="-472.5 0 850.5 378" preserveAspectRatio="xMinYMin meet"'
+  )
 })
-
 
 test_that("ptd_plotly_fix_tooltips simplifies the tooltips that will be displayed on hover", {
   plot <- list(
