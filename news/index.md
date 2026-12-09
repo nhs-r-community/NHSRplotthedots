@@ -20,6 +20,9 @@
   of a different facet. Using `label_limits = TRUE` with facets now
   gives a warning
   ([\#256](https://github.com/nhs-r-community/NHSRplotthedots/issues/256)).
+- The warning and plot caption about groups of fewer than 12 points no
+  longer appear for groups of exactly 12 points
+  ([\#224](https://github.com/nhs-r-community/NHSRplotthedots/issues/224)).
 
 ## NHSRplotthedots 0.2.3
 

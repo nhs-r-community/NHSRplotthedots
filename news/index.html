@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">NHSRplotthedots</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.3.9002</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.3.9003</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,6 +51,7 @@
 <ul><li>Process limits and assurance are now calculated correctly when all of the values are the same. Previously the limits were <code>NaN</code> (<a href="https://github.com/nhs-r-community/NHSRplotthedots/issues/252" class="external-link">#252</a>).</li>
 <li>
 <code><a href="../reference/ptd_create_ggplot.html">ptd_create_ggplot()</a></code> no longer adds limit labels to faceted plots, because they could show the limits of a different facet. Using <code>label_limits = TRUE</code> with facets now gives a warning (<a href="https://github.com/nhs-r-community/NHSRplotthedots/issues/256" class="external-link">#256</a>).</li>
+<li>The warning and plot caption about groups of fewer than 12 points no longer appear for groups of exactly 12 points (<a href="https://github.com/nhs-r-community/NHSRplotthedots/issues/224" class="external-link">#224</a>).</li>
 </ul></div>
 </div>
     <div class="section level2">

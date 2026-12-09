@@ -142,11 +142,6 @@ spc_data <- ae_attendances |>
   group_by(period) |>
   summarise(across(attendances, sum)) |>
   ptd_spc(attendances, period, rebase = as.Date(c("2017-04-01", "2018-04-01")))
-#> Warning in
-#> ptd_add_short_group_warnings(ptd_calculate_point_type(ptd_spc_standard(.data, :
-#> Some groups have 'n < 12' observations. These have trial limits, which will be
-#> revised with each additional observation until 'n = fix_after_n_points' has
-#> been reached.
 
 plot(spc_data, break_lines = "both")
 ```
@@ -157,10 +152,8 @@ dates are presented at 45 degrees to the x-axis. The line chart has
 three sections, each with twelve grey common cause points on the process
 line. Each section has its own upper process limit, mean, and lower
 process limit lines, that are not connected to the lines of another
-section. The process line is also split into three sections. A caption
-states 'Some trial limits created by groups of fewer than 12 points
-exist. These will become more reliable as more data is
-added.'](deviations_files/figure-html/unnamed-chunk-3-1.png)
+section. The process line is also split into three
+sections.](deviations_files/figure-html/unnamed-chunk-3-1.png)
 
 An SPC chart labelled ‘Attendances’ on the y-axis, with dates from 1
 April 2016 to 1 March 2019, at 1-month intervals, on the x-axis. The
@@ -168,9 +161,7 @@ dates are presented at 45 degrees to the x-axis. The line chart has
 three sections, each with twelve grey common cause points on the process
 line. Each section has its own upper process limit, mean, and lower
 process limit lines, that are not connected to the lines of another
-section. The process line is also split into three sections. A caption
-states ‘Some trial limits created by groups of fewer than 12 points
-exist. These will become more reliable as more data is added.’
+section. The process line is also split into three sections.
 
 #### Just breaking the limit lines:
 
@@ -184,19 +175,15 @@ April 2016 to 1 March 2019, at 1-month intervals, on the x-axis. The
 line chart has three sections, each with twelve grey common cause points
 on the process line. Each section has its own upper process limit, mean,
 and lower process limit lines, that are not connected to the lines of
-another section. The process line is unbroken. A caption states 'Some
-trial limits created by groups of fewer than 12 points exist. These will
-become more reliable as more data is
-added.'](deviations_files/figure-html/unnamed-chunk-4-1.png)
+another section. The process line is
+unbroken.](deviations_files/figure-html/unnamed-chunk-4-1.png)
 
 An SPC chart labelled ‘Attendances’ on the y-axis, with dates from 1
 April 2016 to 1 March 2019, at 1-month intervals, on the x-axis. The
 line chart has three sections, each with twelve grey common cause points
 on the process line. Each section has its own upper process limit, mean,
 and lower process limit lines, that are not connected to the lines of
-another section. The process line is unbroken. A caption states ‘Some
-trial limits created by groups of fewer than 12 points exist. These will
-become more reliable as more data is added.’
+another section. The process line is unbroken.
 
 #### Just breaking the process line:
 
@@ -210,19 +197,15 @@ April 2016 to 1 March 2019, at 1-month intervals, on the x-axis. The
 line chart has three sections, each with twelve grey common cause points
 on the process line. Each section has its own upper process limit, mean,
 and lower process limits, but the lines for these are unbroken between
-sections. The process line is however broken between sections. A caption
-states 'Some trial limits created by groups of fewer than 12 points
-exist. These will become more reliable as more data is
-added.'](deviations_files/figure-html/unnamed-chunk-5-1.png)
+sections. The process line is however broken between
+sections.](deviations_files/figure-html/unnamed-chunk-5-1.png)
 
 An SPC chart labelled ‘Attendances’ on the y-axis, with dates from 1
 April 2016 to 1 March 2019, at 1-month intervals, on the x-axis. The
 line chart has three sections, each with twelve grey common cause points
 on the process line. Each section has its own upper process limit, mean,
 and lower process limits, but the lines for these are unbroken between
-sections. The process line is however broken between sections. A caption
-states ‘Some trial limits created by groups of fewer than 12 points
-exist. These will become more reliable as more data is added.’
+sections. The process line is however broken between sections.
 
 #### Over-riding to replicate “Making Data Count” Excel output:
 
@@ -236,19 +219,15 @@ April 2016 to 1 March 2019, at 1-month intervals, on the x-axis. The
 line chart has three sections, each with twelve grey common cause points
 on the process line. Each section has its own upper process limit, mean,
 and lower process limits, but the lines for these are unbroken between
-sections. The process line is also unbroken between the sections. A
-caption states 'Some trial limits created by groups of fewer than 12
-points exist. These will become more reliable as more data is
-added.'](deviations_files/figure-html/unnamed-chunk-6-1.png)
+sections. The process line is also unbroken between the
+sections.](deviations_files/figure-html/unnamed-chunk-6-1.png)
 
 An SPC chart labelled ‘Attendances’ on the y-axis, with dates from 1
 April 2016 to 1 March 2019, at 1-month intervals, on the x-axis. The
 line chart has three sections, each with twelve grey common cause points
 on the process line. Each section has its own upper process limit, mean,
 and lower process limits, but the lines for these are unbroken between
-sections. The process line is also unbroken between the sections. A
-caption states ‘Some trial limits created by groups of fewer than 12
-points exist. These will become more reliable as more data is added.’
+sections. The process line is also unbroken between the sections.
 
 ### 3. X Axis Text Angle
 
