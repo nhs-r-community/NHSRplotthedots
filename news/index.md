@@ -28,6 +28,20 @@
 - The warning and plot caption about groups of fewer than 12 points no
   longer appear for groups of exactly 12 points
   ([\#224](https://github.com/nhs-r-community/NHSRplotthedots/issues/224)).
+- [`ptd_create_plotly()`](../reference/ptd_create_plotly.md) now uses
+  the `colours` argument. Previously it always used the default colours
+  ([\#262](https://github.com/nhs-r-community/NHSRplotthedots/issues/262)).
+- The legend in
+  [`ptd_create_plotly()`](../reference/ptd_create_plotly.md) now matches
+  [`ptd_create_ggplot()`](../reference/ptd_create_ggplot.md), for
+  example “Common Cause” instead of “common_cause”
+  ([\#177](https://github.com/nhs-r-community/NHSRplotthedots/issues/177)).
+- Icons are no longer stretched in
+  [`ptd_create_plotly()`](../reference/ptd_create_plotly.md), and are
+  spaced in the same way as
+  [`ptd_create_ggplot()`](../reference/ptd_create_ggplot.md). They also
+  no longer have a white square behind them in any chart
+  ([\#263](https://github.com/nhs-r-community/NHSRplotthedots/issues/263)).
 
 ## NHSRplotthedots 0.2.3
 
