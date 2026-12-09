@@ -62,7 +62,7 @@ ptd_create_plotly <- function(x,
     y_axis_breaks = y_axis_breaks,
     icons_size = icons_size,
     icons_position = "none",
-    colours = ptd_spc_colours(),
+    colours = colours,
     theme_override = theme_override,
     break_lines = break_lines
   )
@@ -80,7 +80,8 @@ ptd_create_plotly <- function(x,
 
   plot <- ggplot |>
     plotly::ggplotly() |>
-    ptd_plotly_fix_tooltips()
+    ptd_plotly_fix_tooltips() |>
+    ptd_plotly_fix_legend()
 
   annotations <- if (any(ggplot$data$short_group_warning)) {
     list(
@@ -103,26 +104,32 @@ ptd_create_plotly <- function(x,
   }
 
   images <- if (icons_position != "none") {
-    icons <- vapply(ptd_get_icons(x)$icon, read_svg_as_b64, character(1))
+    icon_files <- ptd_get_icons(x)$icon
+    n_icons <- length(icon_files)
+    xanchor <- ifelse(grepl("right", icons_position), "right", "left")
 
     size_x <- icons_size * 0.6
     size_y <- icons_size
 
     position_y <- ifelse(grepl("top", icons_position), 1 - size_y / 2, 0.1 + size_y / 2)
-    position_x <- ifelse(grepl("right", icons_position), 1 - 2 * size_x, 0)
+    # shift in by 0.01, the same as geom_ptd_icon()
+    position_x <- ifelse(xanchor == "right", 0.99, 0.01)
 
+    # all of the icons share the same position and size: the space between them is part of each image, so that it
+    # doesn't change with the width of the chart
     lapply(
-      seq_along(icons),
+      seq_along(icon_files),
       \(i) {
         list(
-          source = icons[[i]],
+          source = read_svg_as_b64(icon_files[[i]], i, n_icons, xanchor),
           xref = "paper",
           yref = "paper",
-          x = position_x + (i - 1) * size_x,
+          x = position_x,
           y = position_y,
-          sizex = size_x,
+          xanchor = xanchor,
+          sizex = n_icons * size_x,
           sizey = size_y,
-          sizing = "stretch",
+          sizing = "contain",
           opacity = 1,
           layer = "above"
         )
@@ -145,12 +152,30 @@ ptd_create_plotly <- function(x,
   )
 }
 
-read_svg_as_b64 <- function(filename) {
-  img <- readBin(filename, "raw", file.size(filename))
+# reads an icon, and widens its frame to make room for the other icons. The icon is drawn in the i-th of n places, and
+# the frame is held to the left or right of the space available
+read_svg_as_b64 <- function(filename, i, n, xanchor) {
+  svg <- paste(readLines(filename, warn = FALSE, encoding = "UTF-8"), collapse = "")
+
+  icon_width <- 378
+  # leave a gap of a quarter of an icon, the same as geom_ptd_icon()
+  step <- icon_width * 1.25
+  frame_width <- icon_width + (n - 1) * step
+
+  svg <- sub(
+    'width="378" height="378" viewBox="0 0 378 378"',
+    paste0(
+      'width="', frame_width, '" height="378" ',
+      'viewBox="', -(i - 1) * step, " 0 ", frame_width, ' 378" ',
+      'preserveAspectRatio="', ifelse(xanchor == "right", "xMax", "xMin"), 'YMin meet"'
+    ),
+    svg,
+    fixed = TRUE
+  )
 
   paste0(
     "data:image/svg+xml;base64,",
-    base64enc::base64encode(img)
+    base64enc::base64encode(charToRaw(svg))
   )
 }
 
@@ -170,6 +195,18 @@ ptd_plotly_fix_tooltips <- function(plot) {
       stringr::str_remove("^.*?(<br />)") |>
       stringr::str_remove("<br />.*$")
   }
+
+  plot
+}
+
+ptd_plotly_fix_legend <- function(plot) {
+  # ggplotly ignores the labels of the colour scale, and the theme option that hides the legend title
+  for (i in seq_along(plot$x$data)) {
+    if (!is.null(plot$x$data[[i]]$name)) {
+      plot$x$data[[i]]$name <- ptd_title_case(plot$x$data[[i]]$name)
+    }
+  }
+  plot$x$layout$legend$title <- NULL
 
   plot
 }

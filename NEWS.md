@@ -8,6 +8,9 @@
 * Process limits and assurance are now calculated correctly when all of the values are the same. Previously the limits were `NaN` (#252).
 * `ptd_create_ggplot()` no longer adds limit labels to faceted plots, because they could show the limits of a different facet. Using `label_limits = TRUE` with facets now gives a warning (#256).
 * The warning and plot caption about groups of fewer than 12 points no longer appear for groups of exactly 12 points (#224).
+* `ptd_create_plotly()` now uses the `colours` argument. Previously it always used the default colours (#262).
+* The legend in `ptd_create_plotly()` now matches `ptd_create_ggplot()`, for example "Common Cause" instead of "common_cause" (#177).
+* Icons are no longer stretched in `ptd_create_plotly()`, and are spaced in the same way as `ptd_create_ggplot()`. They also no longer have a white square behind them in any chart (#263).
 
 # NHSRplotthedots 0.2.3
 

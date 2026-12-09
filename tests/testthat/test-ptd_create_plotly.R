@@ -20,6 +20,7 @@ test_that("ptd_create_plotly returns a plotly object", {
   stub(ptd_create_plotly, "read_svg_as_b64", m_read_svg_as_b64)
   stub(ptd_create_plotly, "plotly::ggplotly", m_ggplotly)
   stub(ptd_create_plotly, "ptd_plotly_fix_tooltips", m_ptd_plotly_fix_tooltips)
+  stub(ptd_create_plotly, "ptd_plotly_fix_legend", identity)
   stub(ptd_create_plotly, "plotly::layout", m_layout)
 
   actual <- ptd_create_plotly(
@@ -58,8 +59,8 @@ test_that("ptd_create_plotly returns a plotly object", {
   expect_args(m_ptd_get_icons, 1, "data")
 
   expect_called(m_read_svg_as_b64, 2)
-  expect_args(m_read_svg_as_b64, 1, "icon_1")
-  expect_args(m_read_svg_as_b64, 2, "icon_2")
+  expect_args(m_read_svg_as_b64, 1, "icon_1", 1, 2, "right")
+  expect_args(m_read_svg_as_b64, 2, "icon_2", 2, 2, "right")
 
   expect_called(m_ggplotly, 1)
   expect_args(m_ggplotly, 1, mock_plot)
@@ -98,11 +99,12 @@ test_that("ptd_create_plotly returns a plotly object", {
         source = "icon_1.svg",
         xref = "paper",
         yref = "paper",
-        x = 0.82,
+        x = 0.99,
         y = 0.925,
-        sizex = 0.09,
+        xanchor = "right",
+        sizex = 0.18,
         sizey = 0.15,
-        sizing = "stretch",
+        sizing = "contain",
         opacity = 1,
         layer = "above"
       ),
@@ -110,11 +112,12 @@ test_that("ptd_create_plotly returns a plotly object", {
         source = "icon_2.svg",
         xref = "paper",
         yref = "paper",
-        x = 0.91,
+        x = 0.99,
         y = 0.925,
-        sizex = 0.09,
+        xanchor = "right",
+        sizex = 0.18,
         sizey = 0.15,
-        sizing = "stretch",
+        sizing = "contain",
         opacity = 1,
         layer = "above"
       )
@@ -143,6 +146,7 @@ test_that("ptd_create_plotly returns a plotly object (no annotations or icons)",
   stub(ptd_create_plotly, "read_svg_as_b64", m_read_svg_as_b64)
   stub(ptd_create_plotly, "plotly::ggplotly", m_ggplotly)
   stub(ptd_create_plotly, "ptd_plotly_fix_tooltips", m_ptd_plotly_fix_tooltips)
+  stub(ptd_create_plotly, "ptd_plotly_fix_legend", identity)
   stub(ptd_create_plotly, "plotly::layout", m_layout)
 
   actual <- ptd_create_plotly(
@@ -191,6 +195,7 @@ test_that("ptd_create_plotly gives a warning with facet field and icons position
   stub(ptd_create_plotly, "read_svg_as_b64", m_read_svg_as_b64)
   stub(ptd_create_plotly, "plotly::ggplotly", m_ggplotly)
   stub(ptd_create_plotly, "ptd_plotly_fix_tooltips", m_ptd_plotly_fix_tooltips)
+  stub(ptd_create_plotly, "ptd_plotly_fix_legend", identity)
   stub(ptd_create_plotly, "plotly::layout", m_layout)
 
   expect_warning(
@@ -211,26 +216,32 @@ test_that("ptd_create_plotly gives a warning with facet field and icons position
 })
 
 
-test_that("read_svg_as_b64 converts files correctly", {
-  m <- mock(
-    "img",
-    "b64"
+test_that("read_svg_as_b64 makes room for the other icons", {
+  file <- system.file("icons", "variation", "common_cause.svg", package = "NHSRplotthedots")
+  expect_svg <- function(b64, expected) {
+    prefix <- "data:image/svg+xml;base64,"
+    expect_true(startsWith(b64, prefix))
+
+    svg <- rawToChar(base64enc::base64decode(substring(b64, nchar(prefix) + 1)))
+    expect_match(svg, expected, fixed = TRUE)
+  }
+
+  # a single icon has no extra space
+  expect_svg(
+    read_svg_as_b64(file, 1, 1, "right"),
+    'width="378" height="378" viewBox="0 0 378 378" preserveAspectRatio="xMaxYMin meet"'
   )
 
-  stub(read_svg_as_b64, "file.size", 100)
-  stub(read_svg_as_b64, "readBin", m)
-  stub(read_svg_as_b64, "base64enc::base64encode", m)
-
-  actual <- read_svg_as_b64("file")
-
-  expect_called(m, 2)
-
-  expect_args(m, 1, "file", "raw", 100)
-  expect_args(m, 2, "img")
-
-  expect_equal(actual, "data:image/svg+xml;base64,b64")
+  # two icons, with a gap of a quarter of an icon
+  expect_svg(
+    read_svg_as_b64(file, 1, 2, "right"),
+    'width="850.5" height="378" viewBox="0 0 850.5 378" preserveAspectRatio="xMaxYMin meet"'
+  )
+  expect_svg(
+    read_svg_as_b64(file, 2, 2, "left"),
+    'width="850.5" height="378" viewBox="-472.5 0 850.5 378" preserveAspectRatio="xMinYMin meet"'
+  )
 })
-
 
 test_that("ptd_plotly_fix_tooltips simplifies the tooltips that will be displayed on hover", {
   plot <- list(
@@ -268,4 +279,60 @@ test_that("ptd_plotly_fix_tooltips simplifies the tooltips that will be displaye
   actual <- ptd_plotly_fix_tooltips(plot)
 
   expect_equal(actual, expected)
+})
+
+# these tests create real charts, without any mocks
+
+real_plotly <- function(improvement_direction = "decrease", ...) {
+  d <- data.frame(
+    x = seq(as.Date("2024-01-01"), by = "month", length.out = 20),
+    y = c(rep(c(9, 11), 9), 10, 30)
+  )
+
+  ptd_spc(d, "y", "x", improvement_direction = improvement_direction) |>
+    ptd_create_plotly(...) |>
+    plotly::plotly_build()
+}
+
+# the points are the only traces with a name
+get_points <- function(plot) Filter(\(trace) !is.null(trace$name), plot$x$data)
+
+test_that("ptd_create_plotly uses the colours argument", {
+  point_colours <- function(plot) {
+    vapply(get_points(plot), \(trace) unique(trace$marker$color), character(1))
+  }
+
+  expect_equal(
+    point_colours(real_plotly()),
+    c("rgba(166,166,166,1)", "rgba(228,108,10,1)")
+  )
+
+  colours <- ptd_spc_colours(common_cause = "black", special_cause_concern = "red")
+  expect_equal(
+    point_colours(real_plotly(colours = colours)),
+    c("rgba(0,0,0,1)", "rgba(255,0,0,1)")
+  )
+})
+
+test_that("ptd_create_plotly formats the legend", {
+  legend_labels <- function(plot) {
+    vapply(get_points(plot), \(trace) trace$name, character(1))
+  }
+
+  p1 <- real_plotly()
+  expect_equal(legend_labels(p1), c("Common Cause", "Special Cause Concern"))
+  expect_null(p1$x$layout$legend$title)
+
+  p2 <- real_plotly("neutral")
+  expect_equal(legend_labels(p2), c("Common Cause", "Special Cause Neutral"))
+  expect_null(p2$x$layout$legend$title)
+})
+
+test_that("ptd_create_plotly does not stretch the icons", {
+  images <- real_plotly()$x$layout$images
+
+  expect_gt(length(images), 0)
+  for (image in images) {
+    expect_equal(image$sizing, "contain")
+  }
 })
