@@ -94,5 +94,6 @@ ptd_spc_standard <- function(.data, options = NULL) {
     ) |>
     # clean up by removing columns that no longer serve a purpose and ungrouping data
     dplyr::select(-tidyselect::any_of(c("mr", "nlpl", "nupl", "amr", "rebase"))) |>
-    dplyr::ungroup()
+    dplyr::ungroup() |>
+    ptd_warn_no_variation()
 }
