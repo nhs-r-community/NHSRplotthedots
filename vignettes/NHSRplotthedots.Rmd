@@ -9,7 +9,7 @@ vignette: >
 
 ```{r message=FALSE, warning=FALSE, include=FALSE}
 knitr::opts_chunk$set(
-  fig.width = 7, fig.height = 5,
+  fig.width = 9, fig.asp = 9 / 16, out.width = "98%",
   collapse = TRUE,
   comment = "#>"
 )
