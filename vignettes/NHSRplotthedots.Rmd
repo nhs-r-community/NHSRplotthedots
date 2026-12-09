@@ -46,7 +46,7 @@ ae_attendances |>
   geom_line() +
   scale_y_continuous("4-hour target breaches", labels = comma) +
   scale_x_date("Date") +
-  labs(title = "Example plot of A&E breaches for organsiation: 'RRK'") +
+  labs(title = "Example plot of A&E breaches for organisation: 'RRK'") +
   theme_minimal()
 ```
 
@@ -84,7 +84,7 @@ This could be viewed as a period where fewer breaches than average were detected
 
 ## Change point
 
-From the first plot above, we can see that the change is noticed at 01/07/2019.
+From the first plot above, we can see that the change is noticed at 01/07/2018.
 We understand the reason for the change (the merging of two trusts), and believe this will be the new normal range for the process, so it would be valid to rebase at this point.
 To rebase (change the modelling period for control limits), we can pass a vector of dates at the point we wish to rebase using the `ptd_rebase()` function.
 
