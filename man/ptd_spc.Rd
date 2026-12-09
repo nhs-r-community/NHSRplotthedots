@@ -24,7 +24,10 @@ series for each category.}
 
 \item{value_field}{Specify the field name which contains the value data, to
 be plotted on y axis. The field name can be specified using non-standard
-evaluation (i.e. without quotation marks).}
+evaluation (i.e. without quotation marks).
+Missing values generate a warning, because they can hide special cause
+signals or cause an error. Remove these rows first, for example with
+\code{tidyr::drop_na()}.}
 
 \item{date_field}{Specify the field name which contains the date data, to be
 plotted on x axis. The field name can be specified using non-standard
