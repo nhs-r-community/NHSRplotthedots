@@ -1,9 +1,13 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+<p>
 
-<div style="flex: 1 1 50%;">
+<img src="man/figures/hex-logo.png" alt="NHSRplotthedots logo" align="left" width="120" />
+<a href="https://nhsrcommunity.com/"><img src="https://nhs-r-community.github.io/assets/logo/nhsr-logo.png" alt="NHS-R Community website" align="right" width="200" /></a>
+</p>
+
+<br clear="both" />
 
 # NHSRplotthedots
 
@@ -18,22 +22,6 @@ coverage](https://codecov.io/gh/nhs-r-community/NHSRplotthedots/branch/main/grap
 status](https://www.r-pkg.org/badges/version/NHSRplotthedots)](https://CRAN.R-project.org/package=NHSRplotthedots)
 [![downloads](https://cranlogs.r-pkg.org/badges/grand-total/NHSRplotthedots)](https://CRAN.R-project.org/package=NHSRplotthedots)
 <!-- badges: end -->
-
-</div>
-
-<div style="flex: 1 1 auto;">
-
-<a alt="NHS-R Community's logo" href='https://nhsrcommunity.com/'><img src="https://nhs-r-community.github.io/assets/logo/nhsr-logo.png" align="center" height="80"/></a>
-
-</div>
-
-<div style="flex: 1 1 auto;">
-
-<img src="inst/images/logo.png" align="center" height="160"/>
-
-</div>
-
-</div>
 
 This package is built by the [NHS-R
 community](https://nhsrcommunity.com) to provide tools for drawing
