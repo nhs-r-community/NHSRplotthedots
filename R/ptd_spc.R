@@ -64,17 +64,21 @@
 #' library(dplyr)
 #' data("ae_attendances")
 #'
-#' # Pick a trust at random to look at their data for two years
+#' # Pick a trust at random to look at their data for three years
 #' trust1 <- subset(ae_attendances, org_code == "RJZ" & type == 1)
 #'
 #' # Basic chart with improvement direction decreasing
+#' # The chart shows breaches rising over time: most of the early points are
+#' # special cause improvement, and most of the later points are special cause
+#' # concern
 #' ptd_spc(trust1,
 #'   value_field = breaches, date_field = period,
 #'   improvement_direction = "decrease"
 #' )
 #'
 #' # Pick a few trust, and plot individually using facet
-#' # Also set the x-axis scale to vary for each and date groups to 3 months
+#' # Also set the y-axis scale to vary for each and date groups to 3 months
+#' # This shows four small charts, one for each trust that has data
 #' orgs <- c("RAS", "RJZ", "RR1", "RJC", "RQ1")
 #' trusts4 <- filter(ae_attendances, org_code %in% orgs, type == 1)
 #'
@@ -85,6 +89,7 @@
 #' plot(s, fixed_y_axis_multiple = FALSE, x_axis_breaks = "3 months")
 #'
 #' # Save the first chart as an object this time then alter the ggplot theme
+#' # This shows the same data as the first chart, with axis lines and no gridlines
 #' my_spc <- ptd_spc(trust1,
 #'   value_field = "breaches", date_field = "period",
 #'   improvement_direction = "decrease"
