@@ -452,3 +452,15 @@ test_that("it calls ptd_create_ggplot()", {
     break_lines = "both"
   )
 })
+
+test_that("it uses percentage labels without a secondary y axis", {
+  set.seed(123)
+  d <- data.frame(x = as.Date("2020-01-01") + seq(20L), y = runif(20L))
+  s <- ptd_spc(d, "y", "x")
+
+  p <- ptd_create_ggplot(s, percentage_y_axis = TRUE)
+  y_scale <- p$scales$get_scales("y")
+
+  expect_equal(y_scale$labels(c(0.1, 0.5)), c("10%", "50%"), ignore_attr = TRUE)
+  expect_s3_class(y_scale$secondary.axis, "waiver")
+})
