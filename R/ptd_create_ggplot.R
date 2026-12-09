@@ -29,6 +29,8 @@
 #'  ignored if faceting is in use.
 #' @param label_limits Whether to add a secondary y axis that just provides
 #'  labels for the values of the UCL, LCL and mean. The default is `FALSE`.
+#'  This option is not supported if faceting is in use: the labels are not
+#'  added, and there is a warning.
 #' @param icons_size The size of the icons, defined in terms of font size.
 #'  Defaults to 8.
 #' @param icons_position Where to show the icons, either "top right" (default),
@@ -119,6 +121,12 @@ ptd_create_ggplot <- function(
     theme_override,
     break_lines
   )
+
+  # the secondary axis has one set of labels, so can't show different limits for each facet
+  if (label_limits && !is.null(options$facet_field)) {
+    warning("Faceted plots do not support labelling the limits, setting `label_limits` to FALSE.")
+    label_limits <- FALSE
+  }
 
   # fix for the special cause colours
   .data <- .data |>
