@@ -89,7 +89,9 @@ ptd_create_ggplot(
 - label_limits:
 
   Whether to add a secondary y axis that just provides labels for the
-  values of the UCL, LCL and mean. The default is `FALSE`.
+  values of the UCL, LCL and mean. The default is `FALSE`. This option
+  is not supported if faceting is in use: the labels are not added, and
+  there is a warning.
 
 - icons_size:
 

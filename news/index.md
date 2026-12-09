@@ -15,6 +15,11 @@
 - Process limits and assurance are now calculated correctly when all of
   the values are the same. Previously the limits were `NaN`
   ([\#252](https://github.com/nhs-r-community/NHSRplotthedots/issues/252)).
+- [`ptd_create_ggplot()`](../reference/ptd_create_ggplot.md) no longer
+  adds limit labels to faceted plots, because they could show the limits
+  of a different facet. Using `label_limits = TRUE` with facets now
+  gives a warning
+  ([\#256](https://github.com/nhs-r-community/NHSRplotthedots/issues/256)).
 
 ## NHSRplotthedots 0.2.3
 

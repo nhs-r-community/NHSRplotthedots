@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">NHSRplotthedots</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.3.9001</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.3.9002</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -132,7 +132,9 @@ ignored if faceting is in use.</p></dd>
 
 <dt id="arg-label-limits">label_limits<a class="anchor" aria-label="anchor" href="#arg-label-limits"></a></dt>
 <dd><p>Whether to add a secondary y axis that just provides
-labels for the values of the UCL, LCL and mean. The default is <code>FALSE</code>.</p></dd>
+labels for the values of the UCL, LCL and mean. The default is <code>FALSE</code>.
+This option is not supported if faceting is in use: the labels are not
+added, and there is a warning.</p></dd>
 
 
 <dt id="arg-icons-size">icons_size<a class="anchor" aria-label="anchor" href="#arg-icons-size"></a></dt>
