@@ -272,3 +272,50 @@ test_that("ptd_plotly_fix_tooltips simplifies the tooltips that will be displaye
 
   expect_equal(actual, expected)
 })
+
+# these tests create real charts, without any mocks
+
+real_plotly <- function(improvement_direction = "decrease", ...) {
+  d <- data.frame(
+    x = seq(as.Date("2024-01-01"), by = "month", length.out = 20),
+    y = c(rep(c(9, 11), 9), 10, 30)
+  )
+
+  ptd_spc(d, "y", "x", improvement_direction = improvement_direction) |>
+    ptd_create_plotly(...) |>
+    plotly::plotly_build()
+}
+
+# the points are the only traces with a name
+get_points <- function(plot) Filter(\(trace) !is.null(trace$name), plot$x$data)
+
+test_that("ptd_create_plotly uses the colours argument", {
+  point_colours <- function(plot) {
+    vapply(get_points(plot), \(trace) unique(trace$marker$color), character(1))
+  }
+
+  expect_equal(
+    point_colours(real_plotly()),
+    c("rgba(166,166,166,1)", "rgba(228,108,10,1)")
+  )
+
+  colours <- ptd_spc_colours(common_cause = "black", special_cause_concern = "red")
+  expect_equal(
+    point_colours(real_plotly(colours = colours)),
+    c("rgba(0,0,0,1)", "rgba(255,0,0,1)")
+  )
+})
+
+test_that("ptd_create_plotly formats the legend", {
+  legend_labels <- function(plot) {
+    vapply(get_points(plot), \(trace) trace$name, character(1))
+  }
+
+  p1 <- real_plotly()
+  expect_equal(legend_labels(p1), c("Common Cause", "Special Cause Concern"))
+  expect_null(p1$x$layout$legend$title)
+
+  p2 <- real_plotly("neutral")
+  expect_equal(legend_labels(p2), c("Common Cause", "Special Cause Neutral"))
+  expect_null(p2$x$layout$legend$title)
+})
