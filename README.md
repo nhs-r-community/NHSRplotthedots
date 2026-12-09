@@ -1,9 +1,13 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+<p>
 
-<div style="flex: 1 1 50%;">
+<img src="man/figures/hex-logo.png" alt="NHSRplotthedots logo" align="left" width="120" />
+<a href="https://nhsrcommunity.com/"><img src="https://nhs-r-community.github.io/assets/logo/nhsr-logo.png" alt="NHS-R Community website" align="right" width="200" /></a>
+</p>
+
+<br clear="both" />
 
 # NHSRplotthedots
 
@@ -18,22 +22,6 @@ coverage](https://codecov.io/gh/nhs-r-community/NHSRplotthedots/branch/main/grap
 status](https://www.r-pkg.org/badges/version/NHSRplotthedots)](https://CRAN.R-project.org/package=NHSRplotthedots)
 [![downloads](https://cranlogs.r-pkg.org/badges/grand-total/NHSRplotthedots)](https://CRAN.R-project.org/package=NHSRplotthedots)
 <!-- badges: end -->
-
-</div>
-
-<div style="flex: 1 1 auto;">
-
-<a alt="NHS-R Community's logo" href='https://nhsrcommunity.com/'><img src="https://nhs-r-community.github.io/assets/logo/nhsr-logo.png" align="center" height="80"/></a>
-
-</div>
-
-<div style="flex: 1 1 auto;">
-
-<img src="inst/images/logo.png" align="center" height="160"/>
-
-</div>
-
-</div>
 
 This package is built by the [NHS-R
 community](https://nhsrcommunity.com) to provide tools for drawing
@@ -98,7 +86,7 @@ sub_set |>
   )
 ```
 
-<img src="man/figures/README-example1-1.png" width="100%" />
+<img src="man/figures/README-example1-1.png" alt="An SPC chart of 4-hour wait breaches at RQM each month, from April 2016 to March 2018. Two points, December 2016 and January 2017, are above the upper process limit and are coloured orange for concern. May and June 2016 are coloured blue for improvement. The other points are grey for common cause." width="100%" />
 
 This plot is ok on its own, but we can specify more control options if
 we explicitly pass it on to the `plot()` function
@@ -116,7 +104,7 @@ sub_set |>
   )
 ```
 
-<img src="man/figures/README-example-with-plot-1.png" width="100%" />
+<img src="man/figures/README-example-with-plot-1.png" alt="The same SPC chart, with a title and y axis label that describe the data more clearly." width="100%" />
 
 or, equivalently:
 
@@ -133,7 +121,7 @@ sub_set |>
   )
 ```
 
-<img src="man/figures/README-example-ptd_create_ggplot-1.png" width="100%" />
+<img src="man/figures/README-example-ptd_create_ggplot-1.png" alt="An SPC chart that is identical to the previous one, made with ptd_create_ggplot()." width="100%" />
 
 You can also use the `summary()` function to get some basic statistics
 about your SPC data frame. The function prints the SPC options, and then
@@ -225,7 +213,7 @@ sub_set |>
   )
 ```
 
-<img src="man/figures/README-limits-example-1.png" width="100%" />
+<img src="man/figures/README-limits-example-1.png" alt="The same SPC chart, with values labelled on the right: 2,350 for the upper process limit, 1,545 for the mean and 740 for the lower process limit." width="100%" />
 
 If you have rebased the chart, the mean and process limit annotations
 will only show for the most recent section.

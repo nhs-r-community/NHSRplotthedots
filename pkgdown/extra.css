@@ -1,0 +1,4 @@
+/* leave a gap between the menu and the logos on the home page */
+.template-home main > p:first-child {
+  margin-top: 1.5rem;
+}
