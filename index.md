@@ -1,8 +1,10 @@
 # NHSRplotthedots
 
-[![](https://nhs-r-community.github.io/assets/logo/nhsr-logo.png)](https://nhsrcommunity.com/)
+![NHSRplotthedots logo](reference/figures/hex-logo.png)[![NHS-R
+Community
+website](https://nhs-r-community.github.io/assets/logo/nhsr-logo.png)](https://nhsrcommunity.com/)
 
-![](inst/images/logo.png)
+  
 
 This package is built by the [NHS-R
 community](https://nhsrcommunity.com) to provide tools for drawing
@@ -69,7 +71,11 @@ sub_set |>
   )
 ```
 
-![](reference/figures/README-example1-1.png)
+![An SPC chart of 4-hour wait breaches at RQM each month, from April
+2016 to March 2018. Two points, December 2016 and January 2017, are
+above the upper process limit and are coloured orange for concern. May
+and June 2016 are coloured blue for improvement. The other points are
+grey for common cause.](reference/figures/README-example1-1.png)
 
 This plot is ok on its own, but we can specify more control options if
 we explicitly pass it on to the
@@ -89,7 +95,8 @@ sub_set |>
   )
 ```
 
-![](reference/figures/README-example-with-plot-1.png)
+![The same SPC chart, with a title and y axis label that describe the
+data more clearly.](reference/figures/README-example-with-plot-1.png)
 
 or, equivalently:
 
@@ -107,7 +114,8 @@ sub_set |>
   )
 ```
 
-![](reference/figures/README-example-ptd_create_ggplot-1.png)
+![An SPC chart that is identical to the previous one, made with
+ptd_create_ggplot().](reference/figures/README-example-ptd_create_ggplot-1.png)
 
 You can also use the [`summary()`](https://rdrr.io/r/base/summary.html)
 function to get some basic statistics about your SPC data frame. The
@@ -206,7 +214,9 @@ sub_set |>
   )
 ```
 
-![](reference/figures/README-limits-example-1.png)
+![The same SPC chart, with values labelled on the right: 2,350 for the
+upper process limit, 1,545 for the mean and 740 for the lower process
+limit.](reference/figures/README-limits-example-1.png)
 
 If you have rebased the chart, the mean and process limit annotations
 will only show for the most recent section.

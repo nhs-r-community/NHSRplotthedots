@@ -14,7 +14,8 @@
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Draw XmR Charts for NHS Making Data Count Programme">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><link href="extra.css" rel="stylesheet">
+<meta property="og:title" content="Draw XmR Charts for NHS Making Data Count Programme">
 <meta name="description" content="Provides tools for drawing Statistical Process Control (SPC) charts. This package supports the NHS Making Data Count programme, and allows users to draw XmR charts, use change points and apply rules with summary indicators for when rules are breached.">
 <meta property="og:description" content="Provides tools for drawing Statistical Process Control (SPC) charts. This package supports the NHS Making Data Count programme, and allows users to draw XmR charts, use change points and apply rules with summary indicators for when rules are breached.">
 </head>
@@ -26,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="index.html">NHSRplotthedots</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.3.9006</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.3.9007</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -59,20 +60,15 @@
   </div>
 </nav><div class="container template-home">
 <div class="row">
-  <main id="main" class="col-md-9"><div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
-<div class="section level1" style="flex: 1 1 50%;">
+  <main id="main" class="col-md-9"><p>
+<img src="reference/figures/hex-logo.png" alt="NHSRplotthedots logo" align="left" width="120"><a href="https://nhsrcommunity.com/" class="external-link"><img src="https://nhs-r-community.github.io/assets/logo/nhsr-logo.png" alt="NHS-R Community website" align="right" width="200"></a>
+</p>
+<p><br clear="both"></p>
+<div class="section level1">
 <div class="page-header"><h1 id="nhsrplotthedots">NHSRplotthedots<a class="anchor" aria-label="anchor" href="#nhsrplotthedots"></a>
 </h1></div>
 <!-- badges: start -->
 
-</div>
-<div style="flex: 1 1 auto;">
-<p><a alt="NHS-R Community's logo" href="https://nhsrcommunity.com/" class="external-link"><img src="https://nhs-r-community.github.io/assets/logo/nhsr-logo.png" align="center" height="80"></a></p>
-</div>
-<div style="flex: 1 1 auto;">
-<p><img src="inst/images/logo.png" align="center" height="160"></p>
-</div>
-</div>
 <p>This package is built by the <a href="https://nhsrcommunity.com" class="external-link">NHS-R community</a> to provide tools for drawing statistical process control (SPC) charts. This package supports NHS England’s <a href="https://www.england.nhs.uk/publication/making-data-count/" class="external-link">‘Making Data Count’</a> programme, and allows users to draw XmR charts, use change points, and apply rules with summary indicators for when rules are breached.</p>
 <p>Please be aware that this package is in the early stages of development, and features may change.</p>
 <div class="section level2">
@@ -91,6 +87,7 @@
 <h2 id="tip">Tip!<a class="anchor" aria-label="anchor" href="#tip"></a>
 </h2>
 <p>If any charts that you are creating don’t have the variation flags in the top right and instead are a <code>c</code> this because you are running the old version v0.1 of the package. Please install the latest version v0.2 to resolve this.</p>
+</div>
 </div>
 <div class="section level1">
 <h1 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
@@ -111,7 +108,7 @@
 <span>    date_field <span class="op">=</span> <span class="va">period</span>,</span>
 <span>    improvement_direction <span class="op">=</span> <span class="st">"decrease"</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/README-example1-1.png" width="100%"></p>
+<p><img src="reference/figures/README-example1-1.png" alt="An SPC chart of 4-hour wait breaches at RQM each month, from April 2016 to March 2018. Two points, December 2016 and January 2017, are above the upper process limit and are coloured orange for concern. May and June 2016 are coloured blue for improvement. The other points are grey for common cause." width="100%"></p>
 <p>This plot is ok on its own, but we can specify more control options if we explicitly pass it on to the <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> function</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sub_set</span> <span class="op">|&gt;</span></span>
@@ -124,7 +121,7 @@
 <span>    y_axis_label <span class="op">=</span> <span class="st">"4-hour wait breaches"</span>,</span>
 <span>    main_title <span class="op">=</span> <span class="st">"SPC of A&amp;E waiting time breaches for RQM"</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/README-example-with-plot-1.png" width="100%"></p>
+<p><img src="reference/figures/README-example-with-plot-1.png" alt="The same SPC chart, with a title and y axis label that describe the data more clearly." width="100%"></p>
 <p>or, equivalently:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sub_set</span> <span class="op">|&gt;</span></span>
@@ -137,7 +134,7 @@
 <span>    y_axis_label <span class="op">=</span> <span class="st">"4-hour wait breaches"</span>,</span>
 <span>    main_title <span class="op">=</span> <span class="st">"SPC of A&amp;E waiting time breaches for RQM"</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/README-example-ptd_create_ggplot-1.png" width="100%"></p>
+<p><img src="reference/figures/README-example-ptd_create_ggplot-1.png" alt="An SPC chart that is identical to the previous one, made with ptd_create_ggplot()." width="100%"></p>
 <p>You can also use the <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> function to get some basic statistics about your SPC data frame. The function prints the SPC options, and then returns the summarised results as a table:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">summary_df</span> <span class="op">&lt;-</span> <span class="va">sub_set</span> <span class="op">|&gt;</span></span>
@@ -211,7 +208,7 @@
 <span>    main_title <span class="op">=</span> <span class="st">"SPC of A&amp;E waiting time breaches for RQM"</span>,</span>
 <span>    label_limits <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/README-limits-example-1.png" width="100%"></p>
+<p><img src="reference/figures/README-limits-example-1.png" alt="The same SPC chart, with values labelled on the right: 2,350 for the upper process limit, 1,545 for the mean and 740 for the lower process limit." width="100%"></p>
 <p>If you have rebased the chart, the mean and process limit annotations will only show for the most recent section.</p>
 </div>
 <div class="section level2">
